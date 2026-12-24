@@ -1,0 +1,258 @@
+{
+  "version": 1,
+  "author": "",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-esp32-devkit-v1",
+      "id": "esp",
+      "top": 100,
+      "left": 200,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht",
+      "top": -80,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "flame",
+      "top": 100,
+      "left": 0,
+      "attrs": {
+        "color": "red",
+        "label": "FLAME (press)"
+      }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "gas",
+      "top": 220,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd",
+      "top": -100,
+      "left": 200,
+      "attrs": {
+        "pins": "i2c"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "g",
+      "top": 100,
+      "left": 420,
+      "attrs": {
+        "color": "green"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "y",
+      "top": 100,
+      "left": 470,
+      "attrs": {
+        "color": "yellow"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "r",
+      "top": 100,
+      "left": 520,
+      "attrs": {
+        "color": "red"
+      }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz",
+      "top": 180,
+      "left": 440,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-relay-module",
+      "id": "relay",
+      "top": 290,
+      "left": 400,
+      "attrs": {
+        "transistor": "pnp"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "fan",
+      "top": 290,
+      "left": 600,
+      "attrs": {
+        "color": "blue",
+        "label": "FAN"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "dht:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "dht:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "dht:SDA",
+      "esp:D4",
+      "green",
+      []
+    ],
+    [
+      "flame:1.l",
+      "esp:D33",
+      "green",
+      []
+    ],
+    [
+      "flame:2.l",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "gas:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "gas:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "gas:SIG",
+      "esp:D34",
+      "green",
+      []
+    ],
+    [
+      "lcd:VCC",
+      "esp:VIN",
+      "red",
+      []
+    ],
+    [
+      "lcd:GND",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "lcd:SDA",
+      "esp:D21",
+      "green",
+      []
+    ],
+    [
+      "lcd:SCL",
+      "esp:D22",
+      "green",
+      []
+    ],
+    [
+      "g:A",
+      "esp:D27",
+      "green",
+      []
+    ],
+    [
+      "g:C",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "y:A",
+      "esp:D26",
+      "green",
+      []
+    ],
+    [
+      "y:C",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "r:A",
+      "esp:D25",
+      "green",
+      []
+    ],
+    [
+      "r:C",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "bz:2",
+      "esp:D14",
+      "green",
+      []
+    ],
+    [
+      "bz:1",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "relay:VCC",
+      "esp:VIN",
+      "red",
+      []
+    ],
+    [
+      "relay:GND",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "relay:IN",
+      "esp:D32",
+      "green",
+      []
+    ],
+    [
+      "relay:COM",
+      "esp:VIN",
+      "red",
+      []
+    ],
+    [
+      "relay:NO",
+      "fan:A",
+      "blue",
+      []
+    ],
+    [
+      "fan:C",
+      "esp:GND.2",
+      "black",
+      []
+    ]
+  ]
+}
